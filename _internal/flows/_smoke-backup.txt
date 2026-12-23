@@ -1,0 +1,47 @@
+﻿===== smoke.json =====
+{
+  "name": "smoke",
+  "steps": [
+    { "op": "shot", "name": "before", "desc": "鍏堢暀涓€寮? },
+    { "op": "wait", "template": "demo.png", "timeout": 3, "desc": "纭妯℃澘鑳藉湪褰撳墠鐢婚潰鍛戒腑" },
+    { "op": "sleep", "seconds": 0.2 },
+    { "op": "shot", "name": "after", "desc": "鍐嶇暀涓€寮? }
+  ]
+}
+
+
+===== win_smoke.json =====
+{
+  "name": "win-smoke",
+  "steps": [
+    { "op": "shot", "name": "w1", "desc": "绐楀彛婧愮暀涓€寮? },
+    { "op": "wait", "template": "win_demo.png", "timeout": 3,
+      "desc": "纭绐楀彛婧愬抚涓婅兘鎵惧埌妯℃澘" },
+    { "op": "shot", "name": "w2", "desc": "鍐嶇暀涓€寮? }
+  ]
+}
+
+
+===== ld_smoke.json =====
+{
+  "name": "ld-smoke",
+  "steps": [
+    { "op": "shot", "name": "a", "desc": "闆风數绐楀彛鐣欎竴寮? },
+    { "op": "wait", "template": "ld_demo.png", "timeout": 3,
+      "desc": "纭妯℃澘鍦ㄧ獥鍙ｅ抚涓婂懡涓? },
+    { "op": "shot", "name": "b", "desc": "鍐嶆潵涓€寮? }
+  ]
+}
+
+
+===== ld_roi.json =====
+{
+  "name": "ld-roi",
+  "steps": [
+    { "op": "wait", "template": "ld_live.png", "timeout": 3,
+      "desc": "ROI 閲囬泦涓嬫ā鏉夸粛鑳藉懡涓? },
+    { "op": "shot", "name": "roi", "desc": "鐣欒瘉锛堝揩閫熺紪鐮侊級" }
+  ]
+}
+
+

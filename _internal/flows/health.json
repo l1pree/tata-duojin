@@ -1,0 +1,8 @@
+{
+  "name": "health",
+  "steps": [
+    { "op": "shot", "name": "health-before", "desc": "抓第一帧；能落盘说明采集通道 + imgio 中文路径都正常" },
+    { "op": "sleep", "seconds": 0.5, "desc": "间隔 0.5s，验证 sleep 与计时" },
+    { "op": "shot", "name": "health-after", "desc": "抓第二帧；两张对比可判断画面是否在动" }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "stage-example",
+  "desc": "推主线骨架：营地→战斗→选关→挑战→一键上阵→开打→等结算→循环。里面的模板都要自己截，见 docs/WRITING-FLOWS.md",
+  "viewport": [0, 30, 478, 1049],
+  "steps": [
+    { "op": "log", "text": "[1/6] 确认在营地；不在就点底栏「战斗」" },
+    { "op": "goto_if_found", "template": "camp_title.png", "label": "PICK" },
+    { "op": "tap_at", "ratio": [0.105, 0.947], "settle": 1.0, "desc": "底栏「战斗」" },
+    { "op": "wait", "template": "camp_title.png", "timeout": 6, "optional": true },
+
+    { "op": "label", "name": "PICK" },
+    { "op": "log", "text": "[2/6] 选关" },
+    { "op": "tap", "template": "stage_current.png", "timeout": 5, "settle": 1.2,
+      "desc": "关卡列表里点当前关卡" },
+
+    { "op": "log", "text": "[3/6] 挑战" },
+    { "op": "tap", "template": "btn_challenge.png", "timeout": 5, "settle": 1.5 },
+
+    { "op": "log", "text": "[4/6] 一键上阵（有就点，没有就跳过）" },
+    { "op": "tap", "template": "btn_auto_lineup.png", "timeout": 3, "optional": true,
+      "settle": 1.0 },
+
+    { "op": "log", "text": "[5/6] 开打" },
+    { "op": "tap", "template": "btn_start_battle.png", "timeout": 5, "settle": 1.5 },
+
+    { "op": "log", "text": "[6/6] 等结算：胜利/失败都点掉" },
+    { "op": "set", "var": "wait", "value": 0 },
+    { "op": "label", "name": "RESULT" },
+    { "op": "goto_if_found", "template": "result_win.png", "label": "WIN" },
+    { "op": "goto_if_found", "template": "result_lose.png", "label": "LOSE" },
+    { "op": "incr", "var": "wait" },
+    { "op": "goto_if_lt", "var": "wait", "value": 30, "label": "RESULT_SLEEP" },
+    { "op": "log", "text": "60 秒没等到结算，留证退出" },
+    { "op": "shot", "name": "no-result" },
+    { "op": "goto", "label": "END" },
+
+    { "op": "label", "name": "RESULT_SLEEP" },
+    { "op": "sleep", "seconds": 2.0 },
+    { "op": "goto", "label": "RESULT" },
+
+    { "op": "label", "name": "WIN" },
+    { "op": "shot", "name": "win" },
+    { "op": "tap", "template": "btn_result_ok.png", "timeout": 5, "settle": 1.2 },
+    { "op": "goto", "label": "NEXT" },
+
+    { "op": "label", "name": "LOSE" },
+    { "op": "shot", "name": "lose" },
+    { "op": "tap", "template": "btn_result_ok.png", "timeout": 5, "settle": 1.2 },
+    { "op": "log", "text": "这关打不过，按攻略该调阵容了" },
+    { "op": "goto", "label": "END" },
+
+    { "op": "label", "name": "NEXT" },
+    { "op": "incr", "var": "round" },
+    { "op": "goto_if_lt", "var": "round", "value": 3, "label": "PICK" },
+
+    { "op": "label", "name": "END" },
+    { "op": "shot", "name": "stage-end" },
+    { "op": "log", "text": "推主线流程结束" }
+  ]
+}

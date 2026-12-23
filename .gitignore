@@ -1,0 +1,5 @@
+﻿# 不提交这些
+*.zip
+evidence/
+build/
+*.spec

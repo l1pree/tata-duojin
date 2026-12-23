@@ -1,0 +1,523 @@
+{
+ "name": "duojin",
+ "desc": "夺金监控：进夺金页 -> 开聊天 -> 找绿色参与 -> 点两次 -> 关确认页 -> 回到最新消息。坐标空间 = 509x1079 窗口帧。 [2026-12-08] 去掉「卡橘巴拉盟」频道模板匹配：改为信任「从夺金页打开的聊天」，照 tata-re 的 rally_tool 做法。",
+ "steps": [
+  {
+   "op": "log",
+   "text": "[1/6] 顺序固定：先进夺金页，再从夺金页开聊天框"
+  },
+  {
+   "op": "set",
+   "var": "pre",
+   "value": 0
+  },
+  {
+   "op": "label",
+   "name": "PRE"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "chat_input.png",
+   "label": "CLOSE_CHAT"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "golden_city.png",
+   "label": "AT_DJ"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "nav_duojin.png",
+   "label": "GO_DJ"
+  },
+  {
+   "op": "incr",
+   "var": "pre"
+  },
+  {
+   "op": "goto_if_lt",
+   "var": "pre",
+   "value": 3,
+   "label": "CLEAR_POPUP"
+  },
+  {
+   "op": "log",
+   "text": "既不在夺金页也没有底部「夺金」键，停在未知画面，退出流程"
+  },
+  {
+   "op": "shot",
+   "name": "unknown-screen"
+  },
+  {
+   "op": "goto",
+   "label": "END"
+  },
+  {
+   "op": "label",
+   "name": "CLOSE_CHAT"
+  },
+  {
+   "op": "log",
+   "text": "聊天框开着，但不确定是哪一页开的 → 先关掉，从夺金页重新进"
+  },
+  {
+   "op": "tap_at",
+   "x": 240,
+   "y": 130,
+   "settle": 1.1,
+   "desc": "点面板上方空白区关掉聊天框"
+  },
+  {
+   "op": "goto",
+   "label": "PRE"
+  },
+  {
+   "op": "label",
+   "name": "CLEAR_POPUP"
+  },
+  {
+   "op": "log",
+   "text": "退一层再判断：优先左下角返回键，其次底部大白叉"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "back_btn.png",
+   "label": "POPUP_BACK"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "close_x.png",
+   "label": "POPUP_X"
+  },
+  {
+   "op": "goto",
+   "label": "PRE"
+  },
+  {
+   "op": "label",
+   "name": "POPUP_BACK"
+  },
+  {
+   "op": "tap",
+   "template": "back_btn.png",
+   "timeout": 2,
+   "settle": 1.0,
+   "desc": "点左下角返回键"
+  },
+  {
+   "op": "goto",
+   "label": "PRE"
+  },
+  {
+   "op": "label",
+   "name": "POPUP_X"
+  },
+  {
+   "op": "tap",
+   "template": "close_x.png",
+   "timeout": 2,
+   "settle": 1.0,
+   "desc": "点底部白色叉"
+  },
+  {
+   "op": "goto",
+   "label": "PRE"
+  },
+  {
+   "op": "label",
+   "name": "GO_DJ"
+  },
+  {
+   "op": "tap",
+   "template": "nav_duojin.png",
+   "timeout": 3,
+   "settle": 0.2,
+   "desc": "点底部「夺金」"
+  },
+  {
+   "op": "log",
+   "text": "等 3~4 秒夺金过场动画"
+  },
+  {
+   "op": "sleep",
+   "seconds": 4.0
+  },
+  {
+   "op": "wait",
+   "template": "golden_city.png",
+   "timeout": 8,
+   "desc": "等「失落的黄金城」标题出现"
+  },
+  {
+   "op": "label",
+   "name": "AT_DJ"
+  },
+  {
+   "op": "shot",
+   "name": "duojin-page"
+  },
+  {
+   "op": "log",
+   "text": "[2/6] 打开聊天框（点不开就重试，最多 3 次）"
+  },
+  {
+   "op": "set",
+   "var": "try",
+   "value": 0
+  },
+  {
+   "op": "label",
+   "name": "TAP_CHAT"
+  },
+  {
+   "op": "tap",
+   "template": "chat_btn.png",
+   "timeout": 3,
+   "settle": 0.2,
+   "desc": "点右侧聊天按钮"
+  },
+  {
+   "op": "wait",
+   "template": "chat_input.png",
+   "timeout": 3,
+   "optional": true,
+   "desc": "等聊天面板"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "chat_input.png",
+   "label": "CHAT_OK"
+  },
+  {
+   "op": "incr",
+   "var": "try"
+  },
+  {
+   "op": "goto_if_lt",
+   "var": "try",
+   "value": 3,
+   "label": "TAP_CHAT"
+  },
+  {
+   "op": "log",
+   "text": "聊天面板点了 3 次都没打开，留证退出"
+  },
+  {
+   "op": "shot",
+   "name": "chat-fail"
+  },
+  {
+   "op": "goto",
+   "label": "END"
+  },
+  {
+   "op": "label",
+   "name": "CHAT_OK"
+  },
+  {
+   "op": "log",
+   "text": "[3/6] 不做频道切换：从夺金页打开的聊天默认就是势力频道（照逆向程序的做法）"
+  },
+  {
+   "op": "sleep",
+   "seconds": 0.4
+  },
+  {
+   "op": "label",
+   "name": "CH_READY"
+  },
+  {
+   "op": "shot",
+   "name": "channel"
+  },
+  {
+   "op": "log",
+   "text": "[4/6] 从最新消息往下扫，找绿色「参与」"
+  },
+  {
+   "op": "set",
+   "var": "scroll",
+   "value": 0
+  },
+  {
+   "op": "label",
+   "name": "SCAN"
+  },
+  {
+   "op": "goto_if_color",
+   "color": "green",
+   "roi": [
+    245,
+    215,
+    155,
+    605
+   ],
+   "min_area": 600,
+   "min_fill": 0.4,
+   "aspect": [
+    2.2,
+    5.0
+   ],
+   "label": "JOIN"
+  },
+  {
+   "op": "incr",
+   "var": "scroll"
+  },
+  {
+   "op": "goto_if_lt",
+   "var": "scroll",
+   "value": 4,
+   "label": "SCROLL_DOWN"
+  },
+  {
+   "op": "log",
+   "text": "往下翻 4 屏都没有可点的「参与」，去回到最新消息"
+  },
+  {
+   "op": "goto",
+   "label": "BACK_TO_NEW"
+  },
+  {
+   "op": "label",
+   "name": "SCROLL_DOWN"
+  },
+  {
+   "op": "log",
+   "text": "本屏没有绿色「参与」，下滑找被顶上去的邀请"
+  },
+  {
+   "op": "swipe",
+   "x1": 240,
+   "y1": 360,
+   "x2": 240,
+   "y2": 760,
+   "ms": 300,
+   "settle": 0.7,
+   "desc": "下滑一屏"
+  },
+  {
+   "op": "shot",
+   "name": "scroll"
+  },
+  {
+   "op": "goto",
+   "label": "SCAN"
+  },
+  {
+   "op": "label",
+   "name": "JOIN"
+  },
+  {
+   "op": "log",
+   "text": "[4/6] 点第一处绿色「参与」-> 进总攻列表"
+  },
+  {
+   "op": "tap_color",
+   "color": "green",
+   "roi": [
+    245,
+    215,
+    155,
+    605
+   ],
+   "min_area": 600,
+   "min_fill": 0.4,
+   "aspect": [
+    2.2,
+    5.0
+   ],
+   "settle": 1.5,
+   "desc": "点绿色「参与」"
+  },
+  {
+   "op": "shot",
+   "name": "after-join-1"
+  },
+  {
+   "op": "log",
+   "text": "[5/6] 总攻列表里再点一次绿色「参与」"
+  },
+  {
+   "op": "goto_if_color",
+   "color": "green",
+   "roi": [
+    100,
+    150,
+    370,
+    830
+   ],
+   "min_area": 900,
+   "min_fill": 0.45,
+   "aspect": [
+    2.2,
+    5.0
+   ],
+   "label": "JOIN2"
+  },
+  {
+   "op": "log",
+   "text": "总攻列表里没有可点的「参与」（已申请/已参与/战斗中），直接回聊天"
+  },
+  {
+   "op": "goto",
+   "label": "BACK_TO_NEW"
+  },
+  {
+   "op": "label",
+   "name": "JOIN2"
+  },
+  {
+   "op": "tap_color",
+   "color": "green",
+   "roi": [
+    100,
+    150,
+    370,
+    830
+   ],
+   "min_area": 900,
+   "min_fill": 0.45,
+   "aspect": [
+    2.2,
+    5.0
+   ],
+   "settle": 2.0,
+   "desc": "总攻列表里点「参与」"
+  },
+  {
+   "op": "shot",
+   "name": "after-join-2"
+  },
+  {
+   "op": "log",
+   "text": "等确认页出现，然后退出：优先左下角返回键，其次底部大白叉"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "back_btn.png",
+   "label": "TAP_BACK"
+  },
+  {
+   "op": "goto_if_found",
+   "template": "close_x.png",
+   "label": "CLOSE_X"
+  },
+  {
+   "op": "log",
+   "text": "返回键和大白叉都没找到，按已回聊天处理"
+  },
+  {
+   "op": "goto",
+   "label": "BACK_TO_NEW"
+  },
+  {
+   "op": "label",
+   "name": "TAP_BACK"
+  },
+  {
+   "op": "tap",
+   "template": "back_btn.png",
+   "timeout": 3,
+   "settle": 1.0,
+   "desc": "点左下角返回键退出当前界面"
+  },
+  {
+   "op": "shot",
+   "name": "after-back"
+  },
+  {
+   "op": "goto",
+   "label": "BACK_TO_NEW"
+  },
+  {
+   "op": "label",
+   "name": "CLOSE_X"
+  },
+  {
+   "op": "tap",
+   "template": "close_x.png",
+   "timeout": 3,
+   "settle": 0.9,
+   "desc": "点底部叉退出当前界面"
+  },
+  {
+   "op": "shot",
+   "name": "after-close"
+  },
+  {
+   "op": "log",
+   "text": "[6/6] 回到最新消息"
+  },
+  {
+   "op": "label",
+   "name": "BACK_TO_NEW"
+  },
+  {
+   "op": "wait",
+   "template": "chat_input.png",
+   "timeout": 5,
+   "optional": true,
+   "desc": "确认聊天面板还在"
+  },
+  {
+   "op": "goto_if_color",
+   "color": "purple",
+   "roi": [
+    400,
+    540,
+    75,
+    300
+   ],
+   "min_area": 400,
+   "min_fill": 0.35,
+   "aspect": [
+    0.6,
+    2.6
+   ],
+   "label": "TAP_PURPLE"
+  },
+  {
+   "op": "log",
+   "text": "没看到紫色「回到最新」按钮，说明本来就在最新消息"
+  },
+  {
+   "op": "goto",
+   "label": "END"
+  },
+  {
+   "op": "label",
+   "name": "TAP_PURPLE"
+  },
+  {
+   "op": "tap_color",
+   "color": "purple",
+   "roi": [
+    400,
+    540,
+    75,
+    300
+   ],
+   "min_area": 400,
+   "min_fill": 0.35,
+   "aspect": [
+    0.6,
+    2.6
+   ],
+   "settle": 0.9,
+   "desc": "点紫色按钮回到最新消息"
+  },
+  {
+   "op": "label",
+   "name": "END"
+  },
+  {
+   "op": "shot",
+   "name": "chat-final"
+  },
+  {
+   "op": "log",
+   "text": "流程结束：聊天面板停在最新消息"
+  }
+ ]
+}

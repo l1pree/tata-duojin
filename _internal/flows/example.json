@@ -1,0 +1,15 @@
+{
+  "name": "example",
+  "steps": [
+    { "op": "start_app", "package": "com.example.app", "desc": "启动目标应用" },
+    { "op": "wait", "template": "home_ready.png", "timeout": 15, "desc": "等首页加载完成" },
+    { "op": "tap", "template": "btn_new.png", "timeout": 5, "desc": "点新建" },
+    { "op": "wait", "template": "form_title.png", "timeout": 10, "desc": "等表单出现" },
+    { "op": "tap", "template": "field_name.png", "desc": "点名称输入框" },
+    { "op": "type", "text": "hello world", "desc": "输入名称" },
+    { "op": "tap", "template": "btn_save.png", "desc": "保存" },
+    { "op": "wait", "template": "toast_saved.png", "timeout": 5, "optional": true,
+      "desc": "保存提示；可选，等不到也继续" },
+    { "op": "shot", "name": "after-save", "desc": "留一张结果截图" }
+  ]
+}
